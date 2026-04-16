@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar – Österreich</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f2f2f7;
+  --surface:  rgba(255,255,255,0.78);
+  --surface2: rgba(255,255,255,0.55);
+  --border:   rgba(0,0,0,0.08);
+  --border2:  rgba(0,0,0,0.05);
+  --text:     #1c1c1e;
+  --text2:    #636366;
+  --text3:    #aeaeb2;
+  --accent:   #ff9500;
+  --accent2:  #ff6b00;
+  --blue:     #007aff;
+  --green:    #34c759;
+  --red:      #ff3b30;
+  --yellow:   #ffcc00;
+  --shadow:   0 2px 20px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --radius:   18px;
+  --radius-sm:12px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { -webkit-font-smoothing:antialiased; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+/* ── Subtle grid background ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(255,149,0,.09) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,122,255,.06) 0%, transparent 45%);
+}
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px; position: relative; z-index: 1; }
+
+/* ── Header ── */
+header { margin-bottom: 28px; }
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.header-left h1 {
+  font-size: clamp(22px, 3.5vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  line-height: 1.15;
+}
+.header-left p { color: var(--text2); font-size: 14px; margin-top: 3px; font-weight: 400; }
+.header-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,149,0,.12);
+  border: 1px solid rgba(255,149,0,.2);
+  color: var(--accent2);
+  font-size: 12px; font-weight: 500;
+  padding: 5px 12px; border-radius: 20px;
+  white-space: nowrap;
+}
+.header-badge::before { content: '☀'; font-size: 13px; }
+
+/* ── Layout ── */
+.layout { display: grid; grid-template-columns: 300px 1fr; gap: 14px; }
+@media(max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  transition: box-shadow .2s;
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+.ct {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 14px;
+}
+
+/* ── Controls ── */
+.cg { margin-bottom: 14px; }
+.cg:last-child { margin-bottom: 0; }
+.cr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.cr-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.cr-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; font-weight: 500;
+  color: var(--accent2);
+  min-width: 70px; text-align: right;
+}
+.cr-desc { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+
+/* Apple-style slider */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%; height: 4px;
+  background: rgba(0,0,0,.1);
+  border-radius: 2px; outline: none; cursor: pointer;
+}
+input[type=range]::-webkit-slider-track {
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct,50%), rgba(0,0,0,.1) var(--pct,50%));
+  height: 4px; border-radius: 2px;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgba(0,0,0,.22), 0 0 0 .5px rgba(0,0,0,.08);
+  transition: transform .12s, box-shadow .12s;
+}
+input[type=range]:hover::-webkit-slider-thumb,
+input[type=range]:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 2px 10px rgba(0,0,0,.28), 0 0 0 .5px rgba(0,0,0,.08);
+}
+
+/* ── Location presets ── */
+.presets { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.pb {
+  background: rgba(0,0,0,.04);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px;
+  cursor: pointer; transition: all .15s;
+}
+.pb:hover { background: rgba(255,149,0,.1); border-color: rgba(255,149,0,.3); color: var(--accent2); }
+.pb.on { background: rgba(255,149,0,.12); border-color: rgba(255,149,0,.35); color: var(--accent2); }
+
+/* ── Canvas (viz) ── */
+canvas { width: 100%; display: block; border-radius: var(--radius-sm); }
+#mainCanvas { background: transparent; }
+
+/* ── Tabs ── */
+.tabs {
+  display: inline-flex;
+  background: rgba(0,0,0,.06);
+  border-radius: 10px; padding: 3px;
+  margin-bottom: 12px;
+  gap: 2px;
+}
+.tab {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500;
+  padding: 5px 14px; border-radius: 8px;
+  cursor: pointer; border: none; background: transparent;
+  color: var(--text2); transition: all .15s;
+}
+.tab.on {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+
+/* ── Big metric ── */
+.metric-ring-area { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+.rw { position: relative; display: inline-block; }
+.rc { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+.ep { font-size: 28px; font-weight: 600; letter-spacing: -1px; line-height: 1; }
+.es { font-size: 9px; font-weight: 600; letter-spacing: .1em; color: var(--text3); margin-top: 2px; text-transform: uppercase; }
+.eg {
+  font-size: 10px; font-weight: 600;
+  padding: 3px 12px; border-radius: 20px;
+  display: inline-block; margin-top: 6px;
+  letter-spacing: .04em;
+}
+
+/* ── Stats grid ── */
+.sg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.sb {
+  background: rgba(0,0,0,.03);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.sl { font-size: 10px; font-weight: 500; color: var(--text3); margin-bottom: 3px; letter-spacing: .03em; text-transform: uppercase; }
+.sv { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; color: var(--text); }
+.su { font-size: 9px; color: var(--text3); margin-left: 1px; }
+
+/* ── Bar chart ── */
+.bw { display: flex; gap: 3px; align-items: flex-end; height: 64px; margin-top: 8px; }
+.bc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+.bi { width: 100%; border-radius: 3px 3px 0 0; min-height: 2px; transition: height .35s cubic-bezier(.34,1.56,.64,1); }
+.bi.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bl { font-family: 'DM Mono', monospace; font-size: 8px; color: var(--text3); }
+
+/* ── Tips ── */
+.tip {
+  display: flex; gap: 8px;
+  padding: 10px 12px;
+  background: rgba(0,0,0,.025);
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  margin-bottom: 6px;
+}
+.tg { border-color: var(--green); }
+.tw { border-color: var(--yellow); }
+.tb { border-color: var(--red); }
+.ti { font-size: 14px; flex-shrink: 0; }
+.tt { font-size: 11px; color: var(--text2); line-height: 1.55; }
+.tt strong { color: var(--text); font-weight: 600; }
+
+/* ── Info note ── */
+.note {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 12px;
+  background: rgba(0,122,255,.05);
+  border-radius: 10px;
+  border-left: 3px solid rgba(0,122,255,.3);
+  margin-top: 10px;
+  font-size: 11px; color: var(--text2); line-height: 1.55;
+}
+.note strong { color: var(--text); }
+
+/* ── Columns ── */
+.lc { display: flex; flex-direction: column; gap: 12px; }
+.rc2 { display: flex; flex-direction: column; gap: 12px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+.ar { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+@media(max-width: 480px) { .ar { grid-template-columns: 1fr; } }
+
+/* ── Compass canvas ── */
+#compass { background: transparent; }
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--border2); margin: 10px 0; }
+
+/* ── Fade-in ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.card { animation: fadeUp .4s ease both; }
+.card:nth-child(1){animation-delay:.0s}
+.card:nth-child(2){animation-delay:.05s}
+.card:nth-child(3){animation-delay:.10s}
+.card:nth-child(4){animation-delay:.15s}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <h1>Solaranlage Simulator</h1>
+      <p>Österreich · Photovoltaik-Effizienz in Echtzeit</p>
+    </div>
+    <div class="header-badge">Solarphysik · Bird Clear-Sky</div>
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- ═══ LEFT ═══ -->
+<div class="lc">
+
+  <div class="card">
+    <div class="ct">Zeitpunkt</div>
+    <div class="cg">
+      <div class="cr"><span class="cr-label">Monat</span><span class="cr-val" id="vMonth">Mai</span></div>
+      <input type="range" id="rMonth" min="0" max="11" value="4" step="1">
+    </div>
+    <div class="cg">
+      <div class="cr"><span class="cr-label">Uhrzeit (MESZ)</span><span class="cr-val" id="vHour">12:00</span></div>
+      <input type="range" id="rHour" min="5" max="21" value="12" step="0.5">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Standort</div>
+    <div class="presets" id="presets">
+      <button class="pb on" data-lat="48.08" data-lon="16.28">Mödling</button>
+      <button class="pb" data-lat="48.21" data-lon="16.37">Wien</button>
+      <button class="pb" data-lat="48.10" data-lon="15.90">Wienerwald</button>
+      <button class="pb" data-lat="48.31" data-lon="15.60">St. Pölten</button>
+      <button class="pb" data-lat="47.80" data-lon="13.05">Salzburg</button>
+      <button class="pb" data-lat="47.07" data-lon="15.44">Graz</button>
+      <button class="pb" data-lat="47.26" data-lon="11.40">Innsbruck</button>
+      <button class="pb" data-lat="46.62" data-lon="14.31">Klagenfurt</button>
+    </div>
+    <div class="cg">
+      <div class="cr"><span class="cr-label">Breitengrad</span><span class="cr-val" id="vLat">48.08° N</span></div>
+      <div class="cr-desc">46° Klagenfurt · 49° Waldviertel</div>
+      <input type="range" id="rLat" min="46.0" max="49.0" value="48.08" step="0.05">
+    </div>
+    <div class="cg">
+      <div class="cr"><span class="cr-label">Längengrad</span><span class="cr-val" id="vLon">16.28° E</span></div>
+      <div class="cr-desc">9.5° Vorarlberg · 17.5° Burgenland</div>
+      <input type="range" id="rLon" min="9.5" max="17.5" value="16.28" step="0.05">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Ausrichtung</div>
+    <div class="cg">
+      <div class="cr"><span class="cr-label">Neigungswinkel</span><span class="cr-val" id="vTilt">35°</span></div>
+      <div class="cr-desc">0° = waagrecht · 90° = senkrecht</div>
+      <input type="range" id="rTilt" min="0" max="90" value="35" step="1">
+    </div>
+    <div class="cg">
+      <div class="cr"><span class="cr-label">Azimut</span><span class="cr-val" id="vAz">180° S</span></div>
+      <div class="cr-desc">0° = Nord · 180° = Süd (optimal)</div>
+      <input type="range" id="rAz" min="0" max="359" value="180" step="1">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Anlage</div>
+    <div class="cg">
+      <div class="cr"><span class="cr-label">Anlagengröße</span><span class="cr-val" id="vKwp">6.0 kWp</span></div>
+      <div class="cr-desc">Nennleistung bei STC (1000 W/m², 25 °C)</div>
+      <input type="range" id="rKwp" min="1" max="20" value="6" step="0.5">
+    </div>
+    <div class="cg">
+      <div class="cr"><span class="cr-label">Systemverluste</span><span class="cr-val" id="vLoss">14%</span></div>
+      <div class="cr-desc">Wechselrichter, Kabel, Temp., Verschmutzung</div>
+      <input type="range" id="rLoss" min="5" max="30" value="14" step="1">
+    </div>
+    <div class="cg">
+      <div class="cr"><span class="cr-label">Bewölkung ☁</span><span class="cr-val" id="vCloud">0%</span></div>
+      <div class="cr-desc">0% = wolkenlos · 50% = bedeckt · 100% = Starkregen</div>
+      <input type="range" id="rCloud" min="0" max="100" value="0" step="1">
+    </div>
+    <div class="note">
+      <span>ℹ</span>
+      <span><strong>Warum nie 100 % Nennleistung?</strong> Die Sonne liefert in Wien max. ~900 W/m² – nicht 1000 W/m² wie im Labor. Das physikalische Maximum beträgt daher 85–92 % der Nennleistung.</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ RIGHT ═══ -->
+<div class="rc2">
+
+  <div class="card">
+    <div class="ct">Visualisierung</div>
+    <div class="tabs">
+      <button class="tab on" id="tabF" onclick="setView('front')">Frontansicht</button>
+      <button class="tab" id="tabS" onclick="setView('side')">Seitenansicht</button>
+    </div>
+    <canvas id="mainCanvas" height="260"></canvas>
+  </div>
+
+  <div class="card">
+    <div class="ct">Leistungsanalyse</div>
+    <div class="ar">
+      <div class="metric-ring-area">
+        <div class="rw">
+          <svg width="116" height="116" viewBox="0 0 116 116">
+            <circle cx="58" cy="58" r="46" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="9"/>
+            <circle id="effArc" cx="58" cy="58" r="46" fill="none" stroke="#ff9500"
+              stroke-width="9" stroke-linecap="round"
+              stroke-dasharray="289" stroke-dashoffset="289"
+              transform="rotate(-90 58 58)"
+              style="transition:stroke-dashoffset .6s cubic-bezier(.34,1.56,.64,1),stroke .4s"/>
+          </svg>
+          <div class="rc">
+            <div class="ep" id="effPct" style="color:#ff9500">–</div>
+            <div class="es">Nutzgrad</div>
+          </div>
+        </div>
+        <span class="eg" id="effGrade">–</span>
+      </div>
+      <div class="sg">
+        <div class="sb"><div class="sl">Elevation</div><div class="sv" id="sElev">–<span class="su">°</span></div></div>
+        <div class="sb"><div class="sl">Sonnen-Az.</div><div class="sv" id="sAz">–<span class="su">°</span></div></div>
+        <div class="sb"><div class="sl">Einfallswinkel</div><div class="sv" id="sInc">–<span class="su">°</span></div></div>
+        <div class="sb"><div class="sl">POA-Strahlung</div><div class="sv" id="sPoa">–<span class="su">W/m²</span></div></div>
+        <div class="sb"><div class="sl">Leistung jetzt</div><div class="sv" id="sPwr">–<span class="su">kW</span></div></div>
+        <div class="sb"><div class="sl">% Nennleistung</div><div class="sv" id="sPct">–<span class="su">%</span></div></div>
+        <div class="sb"><div class="sl">Tages-Ertrag</div><div class="sv" id="sDay">–<span class="su">kWh</span></div></div>
+        <div class="sb"><div class="sl">Jahres-Ertrag</div><div class="sv" id="sYear">–<span class="su">kWh/a</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ct">Monats-Ertrag</div>
+      <div class="bw" id="bars"></div>
+    </div>
+    <div class="card">
+      <div class="ct">Sonnenpfad</div>
+      <canvas id="compass" height="120"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Optimierungshinweise</div>
+    <div id="tips"></div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+const D2R = Math.PI/180;
+const MN  = ['Jän','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const S   = { month:4, hour:12, lat:48.08, lon:16.28, tilt:35, az:180, kwp:6, loss:14, cloud:0, view:'front' };
+
+// ════ SOLAR PHYSICS ════
+function doy(m){ return [0,31,59,90,120,151,181,212,243,273,304,334][m]+15; }
+function decl(d){ const B=(360/365*(d-81))*D2R; return(0.006918-0.399912*Math.cos(B)+0.070257*Math.sin(B)-0.006758*Math.cos(2*B)+0.000907*Math.sin(2*B))/D2R; }
+function eot(d){ const B=(360/365*(d-81))*D2R; return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B); }
+function sunPos(month,hour){
+  const d=doy(month), st=hour+(eot(d)+(S.lon-30)*4)/60, ha=(st-12)*15*D2R;
+  const de=decl(d)*D2R, la=S.lat*D2R;
+  const sinE=Math.sin(la)*Math.sin(de)+Math.cos(la)*Math.cos(de)*Math.cos(ha);
+  const elev=Math.asin(Math.max(-1,Math.min(1,sinE)))/D2R;
+  const sinA=Math.cos(de)*Math.sin(ha), cosA=Math.cos(de)*Math.cos(ha)*Math.sin(la)-Math.sin(de)*Math.cos(la);
+  return { elev, az:((Math.atan2(sinA,cosA)/D2R+180)%360+360)%360 };
+}
+function airMass(e){ if(e<=0)return 40; return 1/(Math.sin(e*D2R)+0.50572*Math.pow(e+6.07995,-1.6364)); }
+function dniCalc(e,d){
+  if(e<=0)return 0;
+  const E0=1+0.033*Math.cos(360/365*d*D2R), am=airMass(e);
+  return Math.max(0, 1367*E0*0.9751
+    *Math.exp(-0.0903*Math.pow(am,0.84)*(1+am-Math.pow(am,1.01)))
+    *Math.exp(-0.0743*Math.pow(am,0.7))
+    *Math.exp(-0.065*Math.pow(am,0.45))
+    *Math.exp(-0.161*Math.pow(am,0.995)));
+}
+function ghiCalc(e,d){ return dniCalc(e,d)*Math.max(0,Math.sin(e*D2R)); }
+function incAngle(e,sa,tilt,pa){
+  return Math.acos(Math.max(0,Math.min(1, Math.cos(e*D2R)*Math.sin(tilt*D2R)*Math.cos((sa-pa)*D2R)+Math.sin(e*D2R)*Math.cos(tilt*D2R))))/D2R;
+}
+function poaCalc(month,hour,tilt,paz,cloud){
+  const d=doy(month), {elev,az}=sunPos(month,hour);
+  if(elev<=0)return 0;
+  const inc=incAngle(elev,az,tilt,paz); if(inc>=90)return 0;
+  const dv=dniCalc(elev,d), gv=ghiCalc(elev,d);
+  const clearPoa=Math.max(0, dv*Math.cos(inc*D2R)+gv*0.15*(1+Math.cos(tilt*D2R))/2+gv*0.20*(1-Math.cos(tilt*D2R))/2);
+  // Cloud model: at 100% cloud cover, only ~10% diffuse light remains; at 50% ~55%
+  const cf=cloud/100;
+  const cloudFactor = 1 - cf*0.90*(1 - 0.10*cf); // nonlinear: heavy cloud blocks most direct
+  return clearPoa * cloudFactor;
+}
+function powerKW(month,hour,tilt,paz,kwp,loss,cloud){ return kwp*(poaCalc(month,hour,tilt,paz,cloud)/1000)*(1-loss/100); }
+function dayYield(month,tilt,paz,kwp,loss,cloud){ let s=0; for(let h=4;h<=21;h+=0.25) s+=powerKW(month,h,tilt,paz,kwp,loss,cloud)*0.25; return s; }
+
+// ════ VIEW ════
+function setView(v){
+  S.view=v;
+  document.getElementById('tabF').classList.toggle('on',v==='front');
+  document.getElementById('tabS').classList.toggle('on',v==='side');
+  drawMain();
+}
+
+// ════ PALETTE helpers ════
+function skyColor(elev,df,top){
+  if(elev>0) return top
+    ? `hsl(210,${40+df*25}%,${76+df*16}%)`
+    : `hsl(200,${35+df*20}%,${88+df*8}%)`;
+  return top ? '#1a1f2e' : '#2a1f3a';
+}
+
+// ════ DRAW CLOUDS ════
+function drawClouds(ctx, W, GY, cf, elev){
+  // Deterministic pseudo-random clouds based on seed
+  const seed = 42;
+  const rng = (n) => { let x=Math.sin(n*seed+1)*10000; return x-Math.floor(x); };
+  const nClouds = Math.round(cf * 8);
+  const cloudAlpha = Math.min(0.92, cf * 1.1);
+  const cloudY = GY * 0.25;
+  // Dark rain clouds at high coverage
+  const cr = Math.round(220 - cf*60), cg=Math.round(220-cf*55), cb=Math.round(225-cf*50);
+  ctx.save();
+  for(let i=0;i<nClouds;i++){
+    const cx2 = rng(i)*W*1.1 - W*0.05;
+    const cy2 = cloudY + rng(i+10)*GY*0.35;
+    const cw  = 60 + rng(i+20)*120;
+    const ch  = 22 + rng(i+30)*32;
+    // Cloud body: several overlapping ellipses
+    ctx.fillStyle=`rgba(${cr},${cg},${cb},${cloudAlpha*(0.7+rng(i+40)*0.3)})`;
+    const blobs = 4+Math.round(rng(i+50)*3);
+    for(let b=0;b<blobs;b++){
+      const bx=cx2 + (b/blobs-0.5)*cw;
+      const by=cy2 - rng(i+b*7)*ch*0.4;
+      const br=ch*0.5+rng(i+b*3)*ch*0.6;
+      ctx.beginPath(); ctx.arc(bx,by,br,0,Math.PI*2); ctx.fill();
+    }
+    // Rain streaks at >60% cloud
+    if(cf>0.6 && elev>0){
+      ctx.strokeStyle=`rgba(140,160,200,${(cf-0.6)*0.7})`;
+      ctx.lineWidth=0.8;
+      const nDrops=Math.round((cf-0.6)*12);
+      for(let d=0;d<nDrops;d++){
+        const rx=cx2+(rng(i+d*11)-0.5)*cw*1.2;
+        const ry=cy2+ch*0.3+rng(i+d*7)*30;
+        ctx.beginPath(); ctx.moveTo(rx,ry); ctx.lineTo(rx-2,ry+12); ctx.stroke();
+      }
+    }
+  }
+  // Overall brightness reduction overlay
+  ctx.fillStyle=`rgba(180,185,195,${cf*0.22})`;
+  ctx.fillRect(0,0,W,GY);
+  ctx.restore();
+}
+
+// ════ DRAW FRONT ════
+function drawFront(cv){
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  const {elev,az}=sunPos(S.month,S.hour);
+  const cf=S.cloud/100;
+  const df=Math.max(0,Math.min(1,(elev+5)/75))*(1-cf*0.7);
+  const GY=H-56;
+
+  // Sky – grayer with cloud cover
+  const sk=ctx.createLinearGradient(0,0,0,GY);
+  const skyH=210-cf*20, skyS=Math.round((40+df*25)*(1-cf*0.7)), skyL=Math.round(76+df*16-cf*20);
+  const skyH2=200-cf*10, skyS2=Math.round((35+df*20)*(1-cf*0.65)), skyL2=Math.round(88+df*8-cf*18);
+  if(elev>0){
+    sk.addColorStop(0,`hsl(${skyH},${skyS}%,${skyL}%)`);
+    sk.addColorStop(1,`hsl(${skyH2},${skyS2}%,${skyL2}%)`);
+  } else { sk.addColorStop(0,'#1a1f2e'); sk.addColorStop(1,'#2a1f3a'); }
+  ctx.fillStyle=sk; ctx.fillRect(0,0,W,GY);
+
+  // Horizon glow (suppressed by clouds)
+  if(elev>-8&&elev<25&&cf<0.8){
+    const hg=ctx.createLinearGradient(0,GY-90,0,GY);
+    hg.addColorStop(0,'transparent');
+    hg.addColorStop(1,`rgba(255,160,50,${Math.max(0,(.35-elev/30)*(1-cf))})`);
+    ctx.fillStyle=hg; ctx.fillRect(0,GY-90,W,90);
+  }
+
+  // Ground
+  const gr=ctx.createLinearGradient(0,GY,0,H);
+  if(elev>0){
+    const g1=cf>0.5?`hsl(80,${30-cf*15}%,${55-cf*12}%)`:'#c8d8a0';
+    const g2=cf>0.5?`hsl(80,${25-cf*12}%,${42-cf*10}%)`:'#a0b870';
+    gr.addColorStop(0,g1); gr.addColorStop(1,g2);
+  } else { gr.addColorStop(0,'#3a3a4a'); gr.addColorStop(1,'#1a1a28'); }
+  ctx.fillStyle=gr; ctx.fillRect(0,GY,W,H-GY);
+  ctx.strokeStyle=elev>0?'rgba(100,140,60,.4)':'rgba(80,80,120,.3)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,GY); ctx.lineTo(W,GY); ctx.stroke();
+
+  // ── CLOUDS ──
+  if(cf>0){
+    drawClouds(ctx, W, GY, cf, elev);
+  }
+
+  // ── SOLAR PANEL with AZIMUTH perspective ──
+  const CX=W/2, CY=GY;
+  const RACK_W=180, PANEL_H=80;
+  const legH=26;
+  const baseY=CY-legH;
+
+  // Azimuth perspective: az=180 (S) = face-on; az=90 (E) or 270 (W) = turned 90° = very thin
+  // az=0/360 (N) = back side visible
+  // Map az deviation from 180 to a horizontal skew factor [-1..1]
+  const azDev = ((S.az - 180 + 360) % 360); // 0=S, 90=W, 180=N, 270=E
+  const azDevSigned = azDev > 180 ? azDev - 360 : azDev; // -180..180, 0=S
+  const skew = Math.sin(azDevSigned * D2R); // -1=E, 0=S, +1=W
+
+  // Panel width shrinks as it turns (perspective foreshortening)
+  const panelWidthFactor = Math.abs(Math.cos(azDevSigned * D2R));
+  const PW = RACK_W * panelWidthFactor;
+  const vH = Math.max(3, PANEL_H * Math.sin(S.tilt * D2R));
+  const vD = PANEL_H * Math.cos(S.tilt * D2R);
+
+  // Horizontal offset at top due to azimuth (panel turned = top shifts sideways)
+  const azShift = skew * RACK_W * 0.35;
+
+  const blx=CX-PW/2, brx=CX+PW/2;
+  const tlx=blx + vD*0.12 + azShift*0.4, tly=baseY-vH;
+  const trx=brx + vD*0.12 + azShift*0.4, try2=baseY-vH;
+
+  // Shadow on ground
+  ctx.fillStyle='rgba(0,0,0,.10)';
+  ctx.beginPath(); ctx.ellipse(CX+azShift*0.3+5, CY+4, PW/2+10, 8, 0, 0, Math.PI*2); ctx.fill();
+
+  // Mounting legs
+  const legColor=elev>0?'#aab0a0':'#666678';
+  ctx.strokeStyle=legColor; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(blx+20,CY); ctx.lineTo(blx+28,baseY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(brx-20,CY); ctx.lineTo(brx-28,baseY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(blx+28,baseY); ctx.lineTo(brx-28,baseY); ctx.stroke();
+
+  // Panel depth (top edge)
+  const depthVis = vD * 0.28 * panelWidthFactor;
+  ctx.fillStyle=elev>0?'#111e0e':'#0a0a14';
+  ctx.beginPath();
+  ctx.moveTo(tlx,tly); ctx.lineTo(trx,try2);
+  ctx.lineTo(trx+depthVis,try2-vD*0.18); ctx.lineTo(tlx+depthVis,tly-vD*0.18);
+  ctx.closePath(); ctx.fill();
+
+  // Panel face color — dimmer when cloudy, or when azimuth faces away
+  const inc2=incAngle(elev,az,S.tilt,S.az);
+  const hitFrac=elev>0?Math.max(0,1-inc2/90)*(1-cf*0.85):0;
+  // Show back of panel (dark) when facing North
+  const isFacingAway = Math.abs(azDevSigned) > 90;
+  const panFill = isFacingAway
+    ? `rgb(15,18,22)`
+    : `rgb(${Math.round(22+hitFrac*18)},${Math.round(52+hitFrac*30)},${Math.round(115+hitFrac*30)})`;
+  ctx.fillStyle=panFill;
+  ctx.strokeStyle=isFacingAway?'rgba(40,40,60,.5)':'rgba(80,140,220,.6)'; ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(blx,baseY); ctx.lineTo(brx,baseY); ctx.lineTo(trx,try2); ctx.lineTo(tlx,tly);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Grid lines (only on front face)
+  if(!isFacingAway && PW > 20){
+    ctx.strokeStyle=`rgba(80,150,240,${.35+hitFrac*.25})`; ctx.lineWidth=.8;
+    for(let c=1;c<4;c++){
+      const f=c/4;
+      ctx.beginPath();
+      ctx.moveTo(blx+(brx-blx)*f, baseY); ctx.lineTo(tlx+(trx-tlx)*f, tly);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(blx+(tlx-blx)*0.5, baseY+(tly-baseY)*0.5);
+    ctx.lineTo(brx+(trx-brx)*0.5, baseY+(try2-baseY)*0.5);
+    ctx.stroke();
+    // Shine
+    if(elev>0&&inc2<70&&cf<0.9){
+      const sh=ctx.createLinearGradient(tlx,tly,brx,baseY);
+      sh.addColorStop(0,`rgba(200,220,255,${.16*(1-inc2/70)*(1-cf)})`);
+      sh.addColorStop(.4,'transparent');
+      ctx.fillStyle=sh;
+      ctx.beginPath(); ctx.moveTo(blx,baseY); ctx.lineTo(brx,baseY); ctx.lineTo(trx,try2); ctx.lineTo(tlx,tly); ctx.closePath(); ctx.fill();
+    }
+  }
+
+  // Azimuth direction label under panel
+  const azDir=S.az<22.5||S.az>=337.5?'N':S.az<67.5?'NO':S.az<112.5?'O':S.az<157.5?'SO':S.az<202.5?'S':S.az<247.5?'SW':S.az<292.5?'W':'NW';
+  ctx.fillStyle='rgba(0,0,0,.3)'; ctx.font='500 9px DM Sans,sans-serif'; ctx.textAlign='center';
+  ctx.fillText(`↑ ${azDir}  (${S.az}°)`, CX+azShift*0.3, CY+14);
+
+  // Tilt indicator
+  const arcBase=CX-PW/2-18, arcBaseY=baseY;
+  ctx.save();
+  ctx.strokeStyle='rgba(255,149,0,.55)'; ctx.lineWidth=1.2; ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(arcBase-8,arcBaseY); ctx.lineTo(arcBase+44,arcBaseY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(255,149,0,.85)'; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.arc(arcBase,arcBaseY,34,0,-S.tilt*D2R,true); ctx.stroke();
+  if(S.tilt>4){
+    const midA=-(S.tilt/2)*D2R;
+    ctx.fillStyle='#ff6b00'; ctx.font='bold 10px DM Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText(S.tilt+'°', arcBase+Math.cos(midA)*48, arcBaseY+Math.sin(midA)*48);
+  } else {
+    ctx.fillStyle='#ff6b00'; ctx.font='bold 10px DM Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText('0°', arcBase+36, arcBaseY+4);
+  }
+  ctx.restore();
+
+  // Panel centre for ray
+  const panCX=(blx+brx+tlx+trx)/4, panCY=(baseY+baseY+tly+try2)/4;
+
+  // ── SUN ──
+  const sunX=Math.max(20,Math.min(W-20, W*(az-70)/220));
+  const maxSunY=tly-28;
+  const sunY=Math.max(16, maxSunY-(Math.max(0,elev)/90)*(maxSunY-16));
+
+  // Ray (faded by clouds)
+  if(elev>0&&cf<0.95){
+    const bright=Math.max(0,1-inc2/90)*(1-cf*0.9);
+    ctx.save(); ctx.setLineDash([4,5]);
+    ctx.strokeStyle=`rgba(255,180,0,${.08+bright*.35})`; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(sunX,sunY); ctx.lineTo(panCX,panCY); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Sun (hidden behind thick cloud cover)
+  if(elev>-6){
+    const alpha=Math.min(1,(elev>0?1:Math.max(0,(elev+6)/6)))*(1-cf*0.95);
+    if(alpha>0.02){
+      const sg=ctx.createRadialGradient(sunX,sunY,2,sunX,sunY,50);
+      sg.addColorStop(0,`rgba(255,220,80,${.75*alpha})`);
+      sg.addColorStop(.3,`rgba(255,155,20,${.3*alpha})`);
+      sg.addColorStop(1,'transparent');
+      ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(sunX,sunY,50,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=`rgba(255,245,140,${alpha})`;
+      ctx.beginPath(); ctx.arc(sunX,sunY,11,0,Math.PI*2); ctx.fill();
+    }
+    // Diffuse glow through cloud
+    if(cf>0.1&&elev>0){
+      const cg=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,80);
+      cg.addColorStop(0,`rgba(255,255,255,${cf*0.18})`);
+      cg.addColorStop(1,'transparent');
+      ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(sunX,sunY,80,0,Math.PI*2); ctx.fill();
+    }
+  }
+  if(elev<=-1){
+    ctx.fillStyle='rgba(200,210,240,.55)';
+    ctx.beginPath(); ctx.arc(sunX+10,sunY+20,8,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=`hsl(${skyH},${skyS}%,${skyL}%)`;
+    ctx.beginPath(); ctx.arc(sunX+14,sunY+17,6.5,0,Math.PI*2); ctx.fill();
+  }
+
+  // Compass hint
+  ctx.font='9px DM Sans,sans-serif'; ctx.textAlign='center'; ctx.fillStyle='rgba(0,0,0,.2)';
+  [{a:90,l:'O'},{a:180,l:'S'},{a:270,l:'W'}].forEach(c=>{
+    const cx2=Math.max(12,Math.min(W-12,W*(c.a-70)/220));
+    ctx.fillText(c.l,cx2,GY-5);
+  });
+
+  // Overlay
+  ctx.fillStyle='rgba(0,0,0,.35)'; ctx.font='500 10px DM Sans,sans-serif'; ctx.textAlign='left';
+  const cloudTxt=cf>0?`  ·  Bewölkung ${S.cloud}%`:'';
+  ctx.fillText(`Elevation ${elev.toFixed(1)}°  ·  Azimut ${az.toFixed(1)}°${cloudTxt}`, 12, 16);
+}
+
+// ════ DRAW SIDE ════
+function drawSide(cv){
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  const {elev,az}=sunPos(S.month,S.hour);
+  const cf=S.cloud/100;
+  const df=Math.max(0,Math.min(1,(elev+5)/75))*(1-cf*0.7);
+  const GY=H-56;
+
+  // Sky
+  const sk=ctx.createLinearGradient(0,0,0,GY);
+  const skyH=210-cf*20, skyS=Math.round((40+df*25)*(1-cf*0.7)), skyL=Math.round(76+df*16-cf*20);
+  const skyH2=200-cf*10, skyS2=Math.round((35+df*20)*(1-cf*0.65)), skyL2=Math.round(88+df*8-cf*18);
+  if(elev>0){sk.addColorStop(0,`hsl(${skyH},${skyS}%,${skyL}%)`);sk.addColorStop(1,`hsl(${skyH2},${skyS2}%,${skyL2}%)`);}
+  else{sk.addColorStop(0,'#1a1f2e');sk.addColorStop(1,'#2a1f3a');}
+  ctx.fillStyle=sk; ctx.fillRect(0,0,W,GY);
+  if(elev>-8&&elev<25&&cf<0.8){
+    const hg=ctx.createLinearGradient(0,GY-70,0,GY);
+    hg.addColorStop(0,'transparent'); hg.addColorStop(1,`rgba(255,160,50,${Math.max(0,(.35-elev/30)*(1-cf))})`);
+    ctx.fillStyle=hg; ctx.fillRect(0,GY-70,W,70);
+  }
+  const gr=ctx.createLinearGradient(0,GY,0,H);
+  if(elev>0){
+    const g1=cf>0.5?`hsl(80,${30-cf*15}%,${55-cf*12}%)`:'#c8d8a0';
+    const g2=cf>0.5?`hsl(80,${25-cf*12}%,${42-cf*10}%)`:'#a0b870';
+    gr.addColorStop(0,g1); gr.addColorStop(1,g2);
+  } else { gr.addColorStop(0,'#3a3a4a'); gr.addColorStop(1,'#1a1a28'); }
+  ctx.fillStyle=gr; ctx.fillRect(0,GY,W,H-GY);
+  ctx.strokeStyle=elev>0?'rgba(100,140,60,.4)':'rgba(80,80,120,.3)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,GY); ctx.lineTo(W,GY); ctx.stroke();
+
+  if(cf>0) drawClouds(ctx,W,GY,cf,elev);
+
+  // ── Panel side view ──
+  const MX=W*0.38, MY=GY-28;
+  const PL=90, THICK=6;
+
+  const endX=MX+Math.cos(S.tilt*D2R)*PL;
+  const endY=MY-Math.sin(S.tilt*D2R)*PL;
+  const nx= Math.sin(S.tilt*D2R)*THICK/2;
+  const ny= Math.cos(S.tilt*D2R)*THICK/2;
+
+  // Mount shadow
+  ctx.fillStyle='rgba(0,0,0,.12)';
+  ctx.beginPath(); ctx.ellipse(MX+4,MY+4,22,7,0,0,Math.PI*2); ctx.fill();
+
+  // Base mount
+  ctx.fillStyle=elev>0?'#aab0a0':'#555566';
+  ctx.fillRect(MX-18,MY,36,6);
+  ctx.strokeStyle=elev>0?'#889078':'#404052'; ctx.lineWidth=1;
+  ctx.strokeRect(MX-18,MY,36,6);
+
+  // Panel shadow on ground
+  ctx.fillStyle='rgba(0,0,0,.15)';
+  ctx.beginPath();
+  ctx.moveTo(MX+nx+4,MY+ny+4); ctx.lineTo(endX+nx+4,endY+ny+4);
+  ctx.lineTo(endX-nx+4,endY-ny+4); ctx.lineTo(MX-nx+4,MY-ny+4);
+  ctx.closePath(); ctx.fill();
+
+  // Panel body
+  const inc2=incAngle(elev,az,S.tilt,S.az);
+  const hitFrac=elev>0?Math.max(0,1-inc2/90):0;
+  const panelR=Math.round(22+hitFrac*18), panelG=Math.round(52+hitFrac*30), panelB=Math.round(115+hitFrac*30);
+  ctx.fillStyle=`rgb(${panelR},${panelG},${panelB})`;
+  ctx.strokeStyle='rgba(80,140,220,.7)'; ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(MX+nx,MY+ny); ctx.lineTo(endX+nx,endY+ny);
+  ctx.lineTo(endX-nx,endY-ny); ctx.lineTo(MX-nx,MY-ny);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Cell lines
+  ctx.strokeStyle=`rgba(80,150,240,${.4+hitFrac*.2})`; ctx.lineWidth=.7;
+  for(let g=1;g<4;g++){
+    const f=g/4, px=MX+Math.cos(S.tilt*D2R)*PL*f, py=MY-Math.sin(S.tilt*D2R)*PL*f;
+    ctx.beginPath(); ctx.moveTo(px+nx,py+ny); ctx.lineTo(px-nx,py-ny); ctx.stroke();
+  }
+
+  // Tilt arc
+  const ARC_R=42;
+  ctx.save();
+  ctx.strokeStyle='rgba(255,149,0,.4)'; ctx.lineWidth=1; ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(MX,MY); ctx.lineTo(MX+ARC_R+16,MY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(255,149,0,.85)'; ctx.lineWidth=1.8;
+  ctx.beginPath(); ctx.arc(MX,MY,ARC_R,0,-S.tilt*D2R,true); ctx.stroke();
+  if(S.tilt>3){
+    const midA=-(S.tilt/2)*D2R;
+    ctx.fillStyle='#ff6b00'; ctx.font='bold 10px DM Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText(S.tilt+'°', MX+Math.cos(midA)*(ARC_R+15), MY+Math.sin(midA)*(ARC_R+15));
+  } else {
+    ctx.fillStyle='#ff6b00'; ctx.font='bold 10px DM Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText('0°', MX+ARC_R+4, MY+4);
+  }
+  ctx.restore();
+
+  const midPX=(MX+endX)/2, midPY=(MY+endY)/2;
+
+  // ── SUN ──
+  const SUN_X=W*0.80;
+  const maxSunY=endY-20;
+  const sunY2=Math.max(16, maxSunY-(Math.max(0,elev)/90)*(maxSunY-16));
+
+  // Elevation guide
+  if(elev>3){
+    ctx.save();
+    ctx.strokeStyle='rgba(255,180,0,.18)'; ctx.lineWidth=1; ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(SUN_X,sunY2); ctx.lineTo(SUN_X,GY); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle='rgba(180,130,0,.6)'; ctx.font='500 9px DM Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText(elev.toFixed(1)+'°', SUN_X+24, (sunY2+GY)/2);
+  }
+
+  if(elev>0&&cf<0.95){
+    const bright=Math.max(0,1-inc2/90)*(1-cf*0.9);
+    ctx.save(); ctx.setLineDash([4,5]);
+    ctx.strokeStyle=`rgba(255,180,0,${.08+bright*.35})`; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(SUN_X,sunY2); ctx.lineTo(midPX,midPY); ctx.stroke();
+    ctx.restore();
+  }
+
+  if(elev>-6){
+    const alpha=Math.min(1,(elev>0?1:Math.max(0,(elev+6)/6)))*(1-cf*0.95);
+    if(alpha>0.02){
+      const sg=ctx.createRadialGradient(SUN_X,sunY2,2,SUN_X,sunY2,48);
+      sg.addColorStop(0,`rgba(255,220,80,${.75*alpha})`);
+      sg.addColorStop(.3,`rgba(255,155,20,${.3*alpha})`);
+      sg.addColorStop(1,'transparent');
+      ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(SUN_X,sunY2,48,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=`rgba(255,245,140,${alpha})`;
+      ctx.beginPath(); ctx.arc(SUN_X,sunY2,10,0,Math.PI*2); ctx.fill();
+    }
+    if(cf>0.1&&elev>0){
+      const cg=ctx.createRadialGradient(SUN_X,sunY2,0,SUN_X,sunY2,75);
+      cg.addColorStop(0,`rgba(255,255,255,${cf*0.16})`); cg.addColorStop(1,'transparent');
+      ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(SUN_X,sunY2,75,0,Math.PI*2); ctx.fill();
+    }
+  }
+  if(elev<=-1){
+    ctx.fillStyle='rgba(200,210,240,.55)'; ctx.beginPath(); ctx.arc(SUN_X+9,sunY2+18,7,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=`hsl(${skyH},${skyS}%,${skyL}%)`; ctx.beginPath(); ctx.arc(SUN_X+13,sunY2+15,5.5,0,Math.PI*2); ctx.fill();
+  }
+
+  ctx.fillStyle='rgba(0,0,0,.35)'; ctx.font='500 10px DM Sans,sans-serif'; ctx.textAlign='left';
+  const cloudTxt2=cf>0?`  ·  Bewölkung ${S.cloud}%`:'';
+  ctx.fillText(`Seitenansicht  ·  Tilt ${S.tilt}°  ·  Elevation ${elev.toFixed(1)}°${cloudTxt2}`, 12, 16);
+}
+
+function drawMain(){
+  const cv=document.getElementById('mainCanvas');
+  cv.width=cv.offsetWidth||600;
+  S.view==='front'?drawFront(cv):drawSide(cv);
+}
+
+// ════ COMPASS ════
+function drawCompass(){
+  const cv=document.getElementById('compass');
+  const ctx=cv.getContext('2d');
+  const W=cv.offsetWidth||240; cv.width=W; const H=cv.height;
+  const cx=W/2, cy=H/2, R=Math.min(cx,cy)-14;
+  ctx.clearRect(0,0,W,H);
+
+  // Background circle
+  ctx.fillStyle='rgba(0,0,0,.03)'; ctx.beginPath(); ctx.arc(cx,cy,R+10,0,Math.PI*2); ctx.fill();
+  [.33,.66,1].forEach(f=>{
+    ctx.strokeStyle=`rgba(0,0,0,${f*.07})`; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(cx,cy,R*f,0,Math.PI*2); ctx.stroke();
+  });
+
+  ctx.font='600 10px DM Sans,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  [{l:'N',a:0},{l:'O',a:90},{l:'S',a:180},{l:'W',a:270}].forEach(c=>{
+    const r=(c.a-90)*D2R;
+    ctx.fillStyle=c.l==='S'?'#ff6b00':'rgba(0,0,0,.35)';
+    ctx.fillText(c.l, cx+Math.cos(r)*(R+8), cy+Math.sin(r)*(R+8));
+  });
+
+  // Sun path
+  let go=false; ctx.beginPath();
+  for(let h=3.5;h<=21.5;h+=0.07){
+    const p=sunPos(S.month,h); if(p.elev<=0){go=false;continue;}
+    const r=R*(1-p.elev/90), a=(p.az-90)*D2R;
+    const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+    go?ctx.lineTo(x,y):ctx.moveTo(x,y); go=true;
+  }
+  ctx.strokeStyle='rgba(255,149,0,.5)'; ctx.lineWidth=2; ctx.stroke();
+
+  // Panel arrow
+  const pa=(S.az-90)*D2R, ar=R*.48;
+  const ax=cx+ar*Math.cos(pa), ay=cy+ar*Math.sin(pa);
+  ctx.strokeStyle='#007aff'; ctx.lineWidth=2; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(ax,ay); ctx.stroke();
+  ctx.fillStyle='#007aff'; ctx.beginPath(); ctx.arc(ax,ay,3,0,Math.PI*2); ctx.fill();
+
+  // Current sun
+  const{elev:ce,az:ca}=sunPos(S.month,S.hour);
+  if(ce>0){
+    const r=R*(1-ce/90), a=(ca-90)*D2R, sx=cx+r*Math.cos(a), sy=cy+r*Math.sin(a);
+    const sg=ctx.createRadialGradient(sx,sy,0,sx,sy,9);
+    sg.addColorStop(0,'rgba(255,200,0,.9)'); sg.addColorStop(1,'transparent');
+    ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(sx,sy,9,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#ffcc00'; ctx.beginPath(); ctx.arc(sx,sy,3,0,Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle='rgba(0,0,0,.15)'; ctx.beginPath(); ctx.arc(cx,cy,2.5,0,Math.PI*2); ctx.fill();
+}
+
+// ════ BARS ════
+function drawBars(){
+  const cont=document.getElementById('bars'); cont.innerHTML='';
+  const vals=MN.map((_,m)=>dayYield(m,S.tilt,S.az,S.kwp,S.loss,S.cloud));
+  const mx=Math.max(...vals,.01);
+  vals.forEach((v,i)=>{
+    const col=document.createElement('div'); col.className='bc';
+    col.title=`${MN[i]}: ${v.toFixed(1)} kWh`;
+    const bar=document.createElement('div'); bar.className='bi'+(i===S.month?' on':'');
+    bar.style.height=Math.max(2,v/mx*54)+'px';
+    // Apple-style: warm orange gradient
+    const lightness=Math.round(45+v/mx*15);
+    bar.style.background=`hsl(${25+v/mx*20},${80+v/mx*15}%,${lightness}%)`;
+    const lbl=document.createElement('div'); lbl.className='bl'; lbl.textContent=MN[i];
+    col.appendChild(bar); col.appendChild(lbl);
+    col.addEventListener('click',()=>{ S.month=i; setSl('rMonth',i,'vMonth',MN[i]); update(); });
+    cont.appendChild(col);
+  });
+}
+
+// ════ TIPS ════
+function buildTips(elev,inc){
+  const cont=document.getElementById('tips'); cont.innerHTML='';
+  const t=[];
+  const opt=S.month<=1||S.month>=10?56:S.month<=3||S.month>=8?43:32;
+  const td=Math.abs(S.tilt-opt);
+  if(td<=6) t.push(['tg','✓',`<strong>Neigungswinkel ideal</strong> – ${S.tilt}° passt für ${MN[S.month]} (Empf.: ~${opt}°).`]);
+  else if(td<=18) t.push(['tw','!',`<strong>Neigungswinkel verbesserbar</strong> – ${S.tilt}° statt ${opt}° für ${MN[S.month]} (Δ${td}°).`]);
+  else t.push(['tb','✕',`<strong>Neigungswinkel suboptimal</strong> – ${S.tilt}° vs. ${opt}°. Verstellmontage empfohlen.`]);
+
+  const ad=Math.abs(((S.az-180+540)%360)-180);
+  if(ad<=12) t.push(['tg','✓',`<strong>Ausrichtung optimal</strong> – ${S.az}° ≈ Süd, ideal für Österreich.`]);
+  else if(ad<=40) t.push(['tw','!',`<strong>Ausrichtung leicht suboptimal</strong> – ${ad}° von Süd, ca. ${Math.round(ad*0.18)}% Verlust.`]);
+  else t.push(['tb','✕',`<strong>Ausrichtung ungünstig</strong> – ${ad}° von Süd, ca. ${Math.round(ad*0.32)}% Verlust.`]);
+
+  if(elev>0){
+    const cf=(Math.cos(inc*D2R)*100).toFixed(0);
+    if(inc<22) t.push(['tg','✓',`<strong>Optimaler Einfallswinkel</strong> – ${inc.toFixed(1)}° (Cosinus-Faktor: ${cf}%).`]);
+    else if(inc<50) t.push(['tg','✓',`<strong>Guter Einfallswinkel</strong> – ${inc.toFixed(1)}° → ${cf}% der max. Einstrahlung.`]);
+    else if(inc<72) t.push(['tw','!',`<strong>Mäßiger Einfallswinkel</strong> – ${inc.toFixed(1)}° → ${cf}%.`]);
+    else t.push(['tb','✕',`<strong>Ungünstiger Einfallswinkel</strong> – ${inc.toFixed(1)}° → ${cf}%.`]);
+  } else {
+    t.push(['tb','–','<strong>Kein Ertrag</strong> – Sonne steht unter dem Horizont.']);
+  }
+
+  if(S.loss>20) t.push(['tb','✕',`<strong>Hohe Systemverluste (${S.loss}%)</strong> – Wechselrichter & Kabel prüfen. Typisch: 10–15%.`]);
+  else if(S.loss>15) t.push(['tw','!',`<strong>Moderate Verluste (${S.loss}%)</strong> – Reinigung 2×/Jahr empfohlen.`]);
+  else t.push(['tg','✓',`<strong>Systemverluste gut (${S.loss}%)</strong> – Im normalen Bereich.`]);
+
+  if(S.cloud>70) t.push(['tb','☁',`<strong>Starke Bewölkung (${S.cloud}%)</strong> – Nur noch ~${Math.round((1-(S.cloud/100)*0.90*(1-0.10*(S.cloud/100)))*100)}% der normalen Einstrahlung.`]);
+  else if(S.cloud>30) t.push(['tw','⛅',`<strong>Teilbewölkt (${S.cloud}%)</strong> – Einstrahlung auf ~${Math.round((1-(S.cloud/100)*0.90*(1-0.10*(S.cloud/100)))*100)}% reduziert.`]);
+  else if(S.cloud>0) t.push(['tg','🌤',`<strong>Leichte Bewölkung (${S.cloud}%)</strong> – Minimale Ertragsverluste.`]);
+
+  if(S.month>=10||S.month<=1) t.push(['tw','❄',`<strong>Winter-Tipp:</strong> Tilt auf 50–60° erhöhen, Schnee von Modulen entfernen.`]);
+  else if(S.month>=5&&S.month<=7) t.push(['tg','☀',`<strong>Ertragsstark:</strong> ${MN[S.month]} bringt in NÖ bis zu 7–8 kWh/kWp/Tag.`]);
+
+  t.forEach(([cls,ic,msg])=>{
+    const d=document.createElement('div'); d.className=`tip ${cls}`;
+    d.innerHTML=`<span class="ti" style="font-size:11px;font-weight:700;width:16px;text-align:center">${ic}</span><span class="tt">${msg}</span>`;
+    cont.appendChild(d);
+  });
+}
+
+// ════ UPDATE ════
+function update(){
+  const{elev,az}=sunPos(S.month,S.hour);
+  const inc=incAngle(elev,az,S.tilt,S.az);
+  const poaV=poaCalc(S.month,S.hour,S.tilt,S.az,S.cloud);
+  const pwrNow=powerKW(S.month,S.hour,S.tilt,S.az,S.kwp,S.loss,S.cloud);
+  const pctOfNom=S.kwp>0?Math.min(100,pwrNow/S.kwp*100):0;
+  const bestPoa=poaCalc(S.month,S.hour,Math.max(0,90-Math.max(0,elev)),az,S.cloud);
+  const nutz=bestPoa>5?(poaV/bestPoa*100):0;
+
+  // Ring
+  const CIRC=289;
+  const arc=document.getElementById('effArc');
+  arc.style.strokeDashoffset=CIRC-(nutz/100)*CIRC;
+  const hue=nutz>=65?120:nutz>=40?38:0;
+  const ringColor=nutz>=65?'#34c759':nutz>=40?'#ff9500':nutz>=10?'#ff3b30':'#aeaeb2';
+  arc.style.stroke=ringColor;
+  document.getElementById('effPct').textContent=nutz.toFixed(1)+'%';
+  document.getElementById('effPct').style.color=ringColor;
+
+  const grd=nutz>=85?'Optimal':nutz>=65?'Gut':nutz>=40?'Mittel':nutz>=10?'Schwach':'Kein Ertrag';
+  const ge=document.getElementById('effGrade'); ge.textContent=grd;
+  ge.style.cssText=`background:${ringColor}18;color:${ringColor};border:1px solid ${ringColor}30`;
+
+  document.getElementById('sElev').innerHTML=elev.toFixed(1)+'<span class="su">°</span>';
+  document.getElementById('sAz').innerHTML=az.toFixed(1)+'<span class="su">°</span>';
+  document.getElementById('sInc').innerHTML=inc.toFixed(1)+'<span class="su">°</span>';
+  document.getElementById('sPoa').innerHTML=poaV.toFixed(0)+'<span class="su">W/m²</span>';
+  document.getElementById('sPwr').innerHTML=pwrNow.toFixed(2)+'<span class="su">kW</span>';
+  document.getElementById('sPct').innerHTML=pctOfNom.toFixed(1)+'<span class="su">%</span>';
+  const dy=dayYield(S.month,S.tilt,S.az,S.kwp,S.loss,S.cloud);
+  document.getElementById('sDay').innerHTML=dy.toFixed(1)+'<span class="su">kWh</span>';
+  let ann=0; for(let m=0;m<12;m++) ann+=dayYield(m,S.tilt,S.az,S.kwp,S.loss,S.cloud)*30.44;
+  document.getElementById('sYear').innerHTML=Math.round(ann)+'<span class="su">kWh/a</span>';
+
+  const a=S.az;
+  const dir=a<22.5||a>=337.5?'N':a<67.5?'NO':a<112.5?'O':a<157.5?'SO':a<202.5?'S':a<247.5?'SW':a<292.5?'W':'NW';
+  document.getElementById('vAz').textContent=a+'° '+dir;
+
+  // Update slider track fill
+  document.querySelectorAll('input[type=range]').forEach(r=>{
+    const pct=((r.value-r.min)/(r.max-r.min)*100).toFixed(1)+'%';
+    r.style.setProperty('--pct',pct);
+    r.style.background=`linear-gradient(to right, #ff9500 0%, #ff9500 ${pct}, rgba(0,0,0,.1) ${pct})`;
+  });
+
+  drawMain(); drawCompass(); drawBars(); buildTips(elev,inc);
+}
+
+// ════ BINDINGS ════
+function setSl(id,val,dispId,txt){ document.getElementById(id).value=val; document.getElementById(dispId).textContent=txt; }
+function bind(id,key,dispId,fmt){
+  document.getElementById(id).addEventListener('input',e=>{
+    S[key]=parseFloat(e.target.value);
+    document.getElementById(dispId).textContent=fmt(e.target.value);
+    update();
+  });
+}
+bind('rMonth','month','vMonth',v=>MN[Math.round(v)]);
+bind('rHour','hour','vHour',v=>{ const h=parseFloat(v),hh=Math.floor(h),mm=h%1===.5?'30':'00'; return`${String(hh).padStart(2,'0')}:${mm}`; });
+bind('rLat','lat','vLat',v=>parseFloat(v).toFixed(2)+'° N');
+bind('rLon','lon','vLon',v=>parseFloat(v).toFixed(2)+'° E');
+bind('rTilt','tilt','vTilt',v=>v+'°');
+bind('rKwp','kwp','vKwp',v=>parseFloat(v).toFixed(1)+' kWp');
+bind('rCloud','cloud','vCloud',v=>Math.round(v)+'%');
+bind('rAz','az','vAz',v=>{ const a=parseFloat(v); const d=a<22.5||a>=337.5?'N':a<67.5?'NO':a<112.5?'O':a<157.5?'SO':a<202.5?'S':a<247.5?'SW':a<292.5?'W':'NW'; return a+'° '+d; });
+
+document.querySelectorAll('.pb').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    S.lat=parseFloat(btn.dataset.lat); S.lon=parseFloat(btn.dataset.lon);
+    setSl('rLat',S.lat,'vLat',S.lat.toFixed(2)+'° N');
+    setSl('rLon',S.lon,'vLon',S.lon.toFixed(2)+'° E');
+    document.querySelectorAll('.pb').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on'); update();
+  });
+});
+['rLat','rLon'].forEach(id=>document.getElementById(id).addEventListener('input',()=>document.querySelectorAll('.pb').forEach(b=>b.classList.remove('on'))));
+window.addEventListener('resize',()=>{ drawMain(); drawCompass(); });
+update();
+</script>
+</body>
+</html>
